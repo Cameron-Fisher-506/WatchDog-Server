@@ -1,5 +1,7 @@
 package za.co.watchdog.features.clientManagement.data.repository;
 
+import jakarta.persistence.EntityManager;
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Component;
 import za.co.watchdog.common.data.local.common.DatabaseResponse;
 import za.co.watchdog.common.data.local.database.model.*;
@@ -15,21 +17,57 @@ import za.co.watchdog.features.clientManagement.domain.repository.ClientManageme
 import java.util.Optional;
 
 @Component
+@Transactional
 public class ClientManagementRepositoryImpl implements ClientManagementRepository {
     private final ClientManagementLocalDataSource clientManagementLocalDataSource;
     private final UserMapper userMapper;
     private final ClientManagementMapper clientManagementMapper;
+    private final EntityManager entityManager;
 
-    ClientManagementRepositoryImpl(ClientManagementLocalDataSource clientManagementLocalDataSource, UserMapper userMapper, ClientManagementMapper clientManagementMapper) {
+    ClientManagementRepositoryImpl(ClientManagementLocalDataSource clientManagementLocalDataSource, UserMapper userMapper, ClientManagementMapper clientManagementMapper, EntityManager entityManager) {
         this.clientManagementLocalDataSource = clientManagementLocalDataSource;
         this.userMapper = userMapper;
         this.clientManagementMapper = clientManagementMapper;
+        this.entityManager = entityManager;
     }
 
     @Override
     public Optional<Client> saveClient(Client client) {
-        Optional<ClientEntity> optional = this.clientManagementLocalDataSource.saveClientEntity(clientManagementMapper.mapToClientEntity(client));
-        return optional.map(clientManagementMapper::mapToClient);
+        if (client.getUserId() != null) {
+            UserEntity userEntity = entityManager.getReference(UserEntity.class, client.getUserId());
+            ClientEntity clientEntity = entityManager.getReference(ClientEntity.class, client.getUserId());
+            clientEntity.setUserEntity(userEntity);
+            clientEntity.setContactNumber(client.getContactNumber());
+            clientEntity.setName(client.getName());
+            clientEntity.setSurname(client.getSurname());
+            SecurityCompanyEntity securityCompanyEntity = null;
+            if (client.getSecurityCompanyId() != null) {
+                securityCompanyEntity = entityManager.getReference(SecurityCompanyEntity.class, client.getSecurityCompanyId());
+                clientEntity.setSecurityCompanyEntity(securityCompanyEntity);
+            }
+            Optional<ClientEntity> optional = this.clientManagementLocalDataSource.saveClientEntity(clientManagementMapper.mapToClientEntity(client, userEntity, securityCompanyEntity));
+            return optional.map(clientManagementMapper::mapToClient);
+        }
+        return Optional.empty();
+    }
+
+    public Optional<Client> updateClient(Client client) {
+        if (client.getUserId() != null) {
+            UserEntity userEntity = entityManager.getReference(UserEntity.class, client.getUserId());
+            ClientEntity clientEntity = entityManager.getReference(ClientEntity.class, client.getUserId());
+            clientEntity.setUserEntity(userEntity);
+            clientEntity.setContactNumber(client.getContactNumber());
+            clientEntity.setName(client.getName());
+            clientEntity.setSurname(client.getSurname());
+            SecurityCompanyEntity securityCompanyEntity = null;
+            if (client.getSecurityCompanyId() != null) {
+                securityCompanyEntity = entityManager.getReference(SecurityCompanyEntity.class, client.getSecurityCompanyId());
+                clientEntity.setSecurityCompanyEntity(securityCompanyEntity);
+            }
+            Optional<ClientEntity> optional = this.clientManagementLocalDataSource.saveClientEntity(clientEntity);
+            return optional.map(clientManagementMapper::mapToClient);
+        }
+        return Optional.empty();
     }
 
     @Override

@@ -17,6 +17,6 @@ public class IncidentSweeperTask {
 
     @Scheduled(fixedDelay = 10000)
     public void executeSweeper() {
-        incidentManagementController.broadcastIncidentsToControlRoom(fetchActiveIncidentsUseCase.execute(null));
+        //incidentManagementController.broadcastIncidentsToControlRoom(fetchActiveIncidentsUseCase.execute(null));
     }
 }

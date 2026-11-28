@@ -5,7 +5,6 @@ import za.co.watchdog.common.data.local.common.DatabaseResponse;
 import za.co.watchdog.common.data.local.database.dao.*;
 import za.co.watchdog.common.data.local.database.model.*;
 
-import java.util.List;
 import java.util.Optional;
 
 @Component

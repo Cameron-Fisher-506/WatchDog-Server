@@ -14,13 +14,13 @@ import lombok.NoArgsConstructor;
 @Table(name = "admin")
 public class AdminEntity {
     @Id
-    @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long adminId;
     private String employeeId;
     private String department;
 
     @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "userId")
+    @JoinColumn(name = "userId", referencedColumnName = "userId", unique = true, nullable = false)
     private UserEntity userEntity;
 
     @ManyToOne
