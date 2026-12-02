@@ -14,14 +14,14 @@ import java.time.Instant;
 @Table(name = "Client")
 public class ClientEntity {
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long clientId;
     private String name;
     private String surname;
     private String contactNumber;
     private Instant dateOfBirth;
     @OneToOne(fetch = FetchType.LAZY)
-    @MapsId
-    @JoinColumn(name = "userId")
+    @JoinColumn(name = "userId", referencedColumnName = "userId", unique = true, nullable = false)
     private UserEntity userEntity;
 
     @ManyToOne(fetch = FetchType.LAZY)

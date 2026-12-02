@@ -19,24 +19,25 @@ public class ClientManagementMapper {
         this.entityManager = entityManager;
     }
 
-    public ClientEntity mapToClientEntity(Client client) {
-        UserEntity userEntity = entityManager.getReference(UserEntity.class, client.getUserId());
+    public ClientEntity mapToClientEntity(Client client, UserEntity userEntity, SecurityCompanyEntity securityCompanyEntity) {
         return ClientEntity.builder()
-                .clientId(client.getUserId())
                 .name(client.getName())
+                .clientId(userEntity.getUserId())
                 .surname(client.getSurname())
                 .contactNumber(client.getContactNumber())
                 .userEntity(userEntity)
+                .securityCompanyEntity(securityCompanyEntity)
                 .build();
     }
 
     public Client mapToClient(ClientEntity clientEntity) {
         return Client.builder()
-                .clientId(clientEntity.getClientId())
                 .name(clientEntity.getName())
+                .clientId(clientEntity.getClientId())
                 .surname(clientEntity.getSurname())
                 .contactNumber(clientEntity.getContactNumber())
                 .userId(clientEntity.getUserEntity().getUserId())
+                .securityCompanyId(clientEntity.getSecurityCompanyEntity() != null ? clientEntity.getSecurityCompanyEntity().getSecurityCompanyId() : null)
                 .build();
     }
 
@@ -64,8 +65,8 @@ public class ClientManagementMapper {
                 .locationId(location.getLocationId())
                 .longitude(location.getLongitude())
                 .latitude(location.getLatitude())
-                .clientEntity(entityManager.getReference(ClientEntity.class, location.getClientId()))
-                .vehicleEntity(entityManager.getReference(VehicleEntity.class, location.getVehicleId()))
+       /*         .clientEntity(entityManager.getReference(ClientEntity.class, location.getClientId()))
+                .vehicleEntity(entityManager.getReference(VehicleEntity.class, location.getVehicleId()))*/
                 .build();
     }
 
@@ -77,8 +78,8 @@ public class ClientManagementMapper {
                 .addressLineTwo(address.addressLineTwo())
                 .suburb(address.suburb())
                 .postalCode(address.postalCode())
-                .clientEntity(entityManager.getReference(ClientEntity.class, address.clientId()))
-                .zoneEntity(entityManager.getReference(ZoneEntity.class, address.zoneId()))
+           /*     .clientEntity(entityManager.getReference(ClientEntity.class, address.clientId()))
+                .zoneEntity(entityManager.getReference(ZoneEntity.class, address.zoneId()))*/
                 .build();
     }
 
@@ -117,12 +118,15 @@ public class ClientManagementMapper {
         );
     }
 
-    private User mapToUser(UserEntity userEntity) {
+    public User mapToUser(UserEntity userEntity) {
         return User.builder()
                 .userId(userEntity.getUserId())
                 .emailAddress(userEntity.getEmailAddress())
                 .createdAt(userEntity.getCreatedAt())
                 .userRole(userEntity.getUserRole())
+                .accountStatus(userEntity.getAccountStatus())
+                .userRole(userEntity.getUserRole())
+                .userStatus(userEntity.getUserStatus())
                 .build();
     }
 
