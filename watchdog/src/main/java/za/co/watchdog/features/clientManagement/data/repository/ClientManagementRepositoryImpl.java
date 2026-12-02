@@ -24,10 +24,14 @@ public class ClientManagementRepositoryImpl implements ClientManagementRepositor
         this.clientManagementLocalDataSource = clientManagementLocalDataSource;
     }
 
-    @Transactional
     @Override
-    public Optional<Client> upsertClient(Client client) {
+    public Optional<Client> saveClient(Client client) {
         return this.clientManagementLocalDataSource.saveClient(client);
+    }
+
+    @Override
+    public Optional<Client> updateClient(Client client) {
+        return this.clientManagementLocalDataSource.updateClient(client);
     }
 
     @Override

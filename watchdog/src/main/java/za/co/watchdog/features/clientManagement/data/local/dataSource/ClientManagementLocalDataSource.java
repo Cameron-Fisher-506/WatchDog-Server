@@ -14,4 +14,5 @@ public interface ClientManagementLocalDataSource {
     public Optional<Address> saveAddress(Address address);
     public Optional<Vehicle> fetchVehicleByZoneId(Long zoneId);
     public Optional<Client> saveClient(Client client);
+    public Optional<Client> updateClient(Client client);
 }

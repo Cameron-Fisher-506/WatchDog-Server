@@ -16,6 +16,6 @@ public class UpdateClientByUserIdUseCase implements UseCase<Client, Client> {
 
     @Override
     public Client execute(Client input) {
-        return clientManagementRepository.upsertClient(input).orElseThrow(() -> new ResourceNotFoundException("Client", "client", input));
+        return clientManagementRepository.updateClient(input).orElseThrow(() -> new ResourceNotFoundException("Client", "client", input));
     }
 }

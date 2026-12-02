@@ -1,7 +1,9 @@
 package za.co.watchdog.features.clientManagement.data.local.dataSource;
 
 import jakarta.persistence.EntityManager;
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Propagation;
 import za.co.watchdog.common.data.local.common.DatabaseResponse;
 import za.co.watchdog.common.data.local.database.dao.*;
 import za.co.watchdog.common.data.local.database.model.*;
@@ -38,13 +40,31 @@ public class ClientManagementLocalDataSourceImpl implements ClientManagementLoca
         this.clientManagementMapper = clientManagementMapper;
     }
 
+    @Transactional
     @Override
     public Optional<Client> saveClient(Client client) {
         try {
             final UserEntity userEntity = entityManager.getReference(za.co.watchdog.common.data.local.database.model.UserEntity.class, client.getUserId());
-            final SecurityCompanyEntity securityCompanyEntity = entityManager.getReference(SecurityCompanyEntity.class, client.getSecurityCompanyId());
-            final ClientEntity clientEntity = clientManagementMapper.mapToClientEntity(client, userEntity, securityCompanyEntity);
-            final ClientEntity result = clientDao.save(clientEntity);
+            final SecurityCompanyEntity securityCompanyEntity = client.getSecurityCompanyId() != null ? entityManager.getReference(SecurityCompanyEntity.class, client.getSecurityCompanyId()) : null;
+            ClientEntity result = clientDao.save(clientManagementMapper.mapToClientEntity(client, userEntity, securityCompanyEntity));
+            return Optional.of(clientManagementMapper.mapToClient(result));
+        } catch(Exception e) {
+            return Optional.empty();
+        }
+    }
+
+    @Transactional
+    @Override
+    public Optional<Client> updateClient(Client client) {
+        try {
+            final UserEntity userEntity = entityManager.getReference(za.co.watchdog.common.data.local.database.model.UserEntity.class, client.getUserId());
+            final SecurityCompanyEntity securityCompanyEntity = client.getSecurityCompanyId() != null ? entityManager.getReference(SecurityCompanyEntity.class, client.getSecurityCompanyId()) : null;
+            final ClientEntity clientEntity = entityManager.getReference(za.co.watchdog.common.data.local.database.model.ClientEntity.class, client.getUserId());
+            clientEntity.setSurname(client.getSurname());
+            clientEntity.setName(client.getName());
+            clientEntity.setUserEntity(userEntity);
+            clientEntity.setSecurityCompanyEntity(securityCompanyEntity);
+            ClientEntity result = clientDao.save(clientEntity);
             return Optional.of(clientManagementMapper.mapToClient(result));
         } catch(Exception e) {
             return Optional.empty();

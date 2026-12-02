@@ -22,7 +22,7 @@ public class ClientManagementMapper {
     public ClientEntity mapToClientEntity(Client client, UserEntity userEntity, SecurityCompanyEntity securityCompanyEntity) {
         return ClientEntity.builder()
                 .name(client.getName())
-                .clientId(client.getClientId())
+                .clientId(userEntity.getUserId())
                 .surname(client.getSurname())
                 .contactNumber(client.getContactNumber())
                 .userEntity(userEntity)
@@ -37,7 +37,7 @@ public class ClientManagementMapper {
                 .surname(clientEntity.getSurname())
                 .contactNumber(clientEntity.getContactNumber())
                 .userId(clientEntity.getUserEntity().getUserId())
-                .securityCompanyId(clientEntity.getSecurityCompanyEntity().getSecurityCompanyId())
+                .securityCompanyId(clientEntity.getSecurityCompanyEntity() != null ? clientEntity.getSecurityCompanyEntity().getSecurityCompanyId() : null)
                 .build();
     }
 
@@ -124,6 +124,9 @@ public class ClientManagementMapper {
                 .emailAddress(userEntity.getEmailAddress())
                 .createdAt(userEntity.getCreatedAt())
                 .userRole(userEntity.getUserRole())
+                .accountStatus(userEntity.getAccountStatus())
+                .userRole(userEntity.getUserRole())
+                .userStatus(userEntity.getUserStatus())
                 .build();
     }
 
