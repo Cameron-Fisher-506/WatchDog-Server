@@ -22,7 +22,6 @@ public class ClientManagementMapper {
     public ClientEntity mapToClientEntity(Client client, UserEntity userEntity, SecurityCompanyEntity securityCompanyEntity) {
         return ClientEntity.builder()
                 .name(client.getName())
-                .clientId(userEntity.getUserId())
                 .surname(client.getSurname())
                 .contactNumber(client.getContactNumber())
                 .userEntity(userEntity)

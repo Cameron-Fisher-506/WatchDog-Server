@@ -59,13 +59,22 @@ public class ClientManagementLocalDataSourceImpl implements ClientManagementLoca
         try {
             final UserEntity userEntity = entityManager.getReference(za.co.watchdog.common.data.local.database.model.UserEntity.class, client.getUserId());
             final SecurityCompanyEntity securityCompanyEntity = client.getSecurityCompanyId() != null ? entityManager.getReference(SecurityCompanyEntity.class, client.getSecurityCompanyId()) : null;
-            final ClientEntity clientEntity = entityManager.getReference(za.co.watchdog.common.data.local.database.model.ClientEntity.class, client.getUserId());
-            clientEntity.setSurname(client.getSurname());
-            clientEntity.setName(client.getName());
-            clientEntity.setUserEntity(userEntity);
-            clientEntity.setSecurityCompanyEntity(securityCompanyEntity);
-            ClientEntity result = clientDao.save(clientEntity);
-            return Optional.of(clientManagementMapper.mapToClient(result));
+            final Optional<ClientEntity> optionalClientEntity = entityManager.createQuery(
+                    "SELECT clientEntity FROM ClientEntity clientEntity WHERE clientEntity.userEntity.userId = :userId", ClientEntity.class)
+                    .setParameter("userId", client.getUserId())
+                    .getResultStream()
+                    .findFirst();
+            if (optionalClientEntity.isPresent()) {
+                final ClientEntity clientEntity = optionalClientEntity.get();
+                clientEntity.setSurname(client.getSurname());
+                clientEntity.setName(client.getName());
+                clientEntity.setUserEntity(userEntity);
+                clientEntity.setSecurityCompanyEntity(securityCompanyEntity);
+                ClientEntity result = clientDao.save(clientEntity);
+                return Optional.of(clientManagementMapper.mapToClient(result));
+            } else {
+                return Optional.empty();
+            }
         } catch(Exception e) {
             return Optional.empty();
         }
