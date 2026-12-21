@@ -19,13 +19,22 @@ public class IncidentPresentationMapper {
                 .build();
     }
     public IncidentResponseDto mapToIncidentResponseDto(CreateIncidentOutput createIncidentOutput) {
-        return IncidentResponseDto.builder()
-                .incidentId(createIncidentOutput.getIncidentId())
-                .patrolDto(mapToPatrolDto(createIncidentOutput.getPatrolVehicle().getPatrol()))
-                .incidentStatus(createIncidentOutput.getIncidentStatus())
-                .vehicleDto(mapToVehicleDto(createIncidentOutput.getPatrolVehicle().getVehicle()))
-                .createdAt(createIncidentOutput.getCreatedAt())
-                .build();
+        if (createIncidentOutput.getPatrolVehicle() != null) {
+            return IncidentResponseDto.builder()
+                    .incidentId(createIncidentOutput.getIncidentId())
+                    .patrolDto(mapToPatrolDto(createIncidentOutput.getPatrolVehicle().getPatrol()))
+                    .incidentStatus(createIncidentOutput.getIncidentStatus())
+                    .vehicleDto(mapToVehicleDto(createIncidentOutput.getPatrolVehicle().getVehicle()))
+                    .createdAt(createIncidentOutput.getCreatedAt())
+                    .build();
+        } else {
+            return IncidentResponseDto.builder()
+                    .incidentId(createIncidentOutput.getIncidentId())
+                    .incidentStatus(createIncidentOutput.getIncidentStatus())
+                    .createdAt(createIncidentOutput.getCreatedAt())
+                    .build();
+        }
+
     }
 
     private PatrolDto mapToPatrolDto(Patrol patrol) {

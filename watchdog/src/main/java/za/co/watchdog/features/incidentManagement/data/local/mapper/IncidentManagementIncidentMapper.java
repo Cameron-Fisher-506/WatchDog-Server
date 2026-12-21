@@ -19,10 +19,10 @@ public class IncidentManagementIncidentMapper {
     public Incident mapToIncident(IncidentEntity incidentEntity) {
         return Incident.builder()
                 .incidentId(incidentEntity.getIncidentId())
-                .clientId(incidentEntity.getClientEntity().getClientId())
+                .clientId(incidentEntity.getClientEntity() != null ? incidentEntity.getClientEntity().getClientId() : null)
                 .incidentStatus(incidentEntity.getIncidentStatus())
                 .createdAt(incidentEntity.getCreatedAt())
-                .patrolId(incidentEntity.getPatrolEntity().getPatrolId())
+                .patrolId(incidentEntity.getPatrolEntity() != null ? incidentEntity.getPatrolEntity().getPatrolId() : null)
                 .addressId(incidentEntity.getAddressEntity().getAddressId())
                 .securityCompanyId(incidentEntity.getSecurityCompanyEntity().getSecurityCompanyId())
                 .build();
@@ -33,8 +33,9 @@ public class IncidentManagementIncidentMapper {
                 .incidentId(incident.getIncidentId())
                 .clientEntity(entityManager.getReference(ClientEntity.class, incident.getClientId()))
                 .incidentStatus(incident.getIncidentStatus())
+                .triggerSource(incident.getTriggerSource())
                 .createdAt(incident.getCreatedAt())
-                .patrolEntity(entityManager.getReference(PatrolEntity.class, incident.getPatrolId()))
+                .patrolEntity(incident.getPatrolId() != null ? entityManager.getReference(PatrolEntity.class, incident.getPatrolId()) : null)
                 .addressEntity(entityManager.getReference(AddressEntity.class, incident.getAddressId()))
                 .securityCompanyEntity(entityManager.getReference(SecurityCompanyEntity.class, incident.getSecurityCompanyId()))
                 .build();
@@ -61,8 +62,8 @@ public class IncidentManagementIncidentMapper {
                 .addressLineTwo(addressEntity.getAddressLineTwo())
                 .suburb(addressEntity.getSuburb())
                 .postalCode(addressEntity.getPostalCode())
-                .clientId(addressEntity.getClientEntity().getClientId())
-                .zoneId(addressEntity.getZoneEntity().getZoneId())
+                .clientId(addressEntity.getClientEntity() != null ? addressEntity.getClientEntity().getClientId() : null)
+                .zoneId(addressEntity.getZoneEntity() != null ? addressEntity.getZoneEntity().getZoneId() : null)
                 .build();
     }
 

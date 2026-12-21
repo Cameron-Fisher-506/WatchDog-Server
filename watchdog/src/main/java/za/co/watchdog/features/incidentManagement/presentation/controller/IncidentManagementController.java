@@ -74,8 +74,10 @@ public class IncidentManagementController {
     @PostMapping("/incident")
     ResponseEntity<ApiSuccessResponse<IncidentResponseDto>> sendIncident(@RequestBody IncidentRequestDto incidentRequestDto) {
         CreateIncidentInput createIncidentInput = incidentPresentationMapper.mapToCreateIncidentInput(incidentRequestDto);
-        CreateIncidentOutput CreateIncidentOutput = createIncidentUseCase.execute(createIncidentInput);
-        return new ResponseEntity<>(ApiSuccessResponse.ok(incidentPresentationMapper.mapToIncidentResponseDto(CreateIncidentOutput)), HttpStatus.OK);
+        CreateIncidentOutput createIncidentOutput = createIncidentUseCase.execute(createIncidentInput);
+        //TODO: By default clients contacts need to be notified regardless of being linked to a company
+        //TODO: Create a use case to notify the clients contacts
+        return new ResponseEntity<>(ApiSuccessResponse.ok(incidentPresentationMapper.mapToIncidentResponseDto(createIncidentOutput)), HttpStatus.OK);
     }
 
     @PostMapping("/update-location")

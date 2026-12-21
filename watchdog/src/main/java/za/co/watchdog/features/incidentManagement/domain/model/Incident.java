@@ -16,5 +16,6 @@ public class Incident {
     private Long patrolId;
     private Long addressId;
     private IncidentStatus incidentStatus;
+    private TriggerSource triggerSource;
     private Instant createdAt;
 }

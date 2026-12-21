@@ -2,6 +2,7 @@ package za.co.watchdog.features.incidentManagement.domain.usecase.createIncident
 
 import org.springframework.stereotype.Component;
 import za.co.watchdog.common.domain.model.IncidentStatus;
+import za.co.watchdog.common.domain.model.TriggerSource;
 import za.co.watchdog.features.incidentManagement.domain.model.Client;
 import za.co.watchdog.features.incidentManagement.domain.model.Incident;
 import za.co.watchdog.features.incidentManagement.domain.model.PatrolVehicle;
@@ -22,9 +23,10 @@ public class CreateIncidentMapperImpl implements CreateIncidentMapper {
     }
 
     @Override
-    public Incident mapToIncident(Client client, Long addressId, Long patrolId) {
+    public Incident mapToIncident(Client client, Long addressId, Long patrolId, TriggerSource triggerSource) {
         return Incident.builder()
                 .incidentStatus(IncidentStatus.TRIGGERED)
+                .triggerSource(triggerSource)
                 .clientId(client.getClientId())
                 .addressId(addressId)
                 .createdAt(Instant.now())
