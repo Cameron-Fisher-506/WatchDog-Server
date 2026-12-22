@@ -43,18 +43,19 @@ public class CreateIncidentUseCase implements UseCase<CreateIncidentInput, Creat
     public CreateIncidentOutput execute(CreateIncidentInput input) {
         User user = userManagementRepository.fetchUserByUsername(securityManager.getCurrentUsername()).orElseThrow(() -> new ResourceNotFoundException("User", "username", securityManager.getCurrentUsername()));
         Client client = incidentManagementRepository.fetchClientByUserId(user.getUserId()).orElseThrow(() -> new ResourceNotFoundException("Client", "userId", user.getUserId()));
-        if (client.getSecurityCompanyId() != null) {
-            if (input.getTriggerSource() != TriggerSource.SMARTPHONE_GPS) {
-                Optional<Address> address = incidentManagementRepository.fetchAddressById(input.getAddressId());
-                if (address.isPresent()) {
+
+        if (input.getTriggerSource() != TriggerSource.SMARTPHONE_GPS) {
+            Optional<Address> address = incidentManagementRepository.fetchAddressById(input.getAddressId());
+            if (address.isPresent()) {
+                if (client.getSecurityCompanyId() != null) {
                     Optional<PatrolVehicle> patrolVehicle = incidentManagementRepository.fetchPatrolVehicleByZoneIdAndVehicleStatus(address.get().zoneId(), VehicleStatus.AVAILABLE);
                     if (patrolVehicle.isPresent()) {
                         Incident incident = incidentManagementRepository.saveIncident(createIncidentMapper.mapToIncident(client, input.getAddressId(), patrolVehicle.get().getPatrol().getPatrolId(), input.getTriggerSource())).orElseThrow(() -> new ResourceNotFoundException("Incident", "clientId", client.getClientId()));
                         return createIncidentMapper.mapToCreateIncidentOutput(incident, patrolVehicle.get());
-                    } else {
-                        Incident incident = incidentManagementRepository.saveIncident(createIncidentMapper.mapToIncident(client, input.getAddressId(), null, input.getTriggerSource())).orElseThrow(() -> new ResourceNotFoundException("Incident", "clientId", client.getClientId()));
-                        return createIncidentMapper.mapToCreateIncidentOutput(incident, null);
                     }
+                } else {
+                    Incident incident = incidentManagementRepository.saveIncident(createIncidentMapper.mapToIncident(client, input.getAddressId(), null, input.getTriggerSource())).orElseThrow(() -> new ResourceNotFoundException("Incident", "clientId", client.getClientId()));
+                    return createIncidentMapper.mapToCreateIncidentOutput(incident, null);
                 }
             }
         }
