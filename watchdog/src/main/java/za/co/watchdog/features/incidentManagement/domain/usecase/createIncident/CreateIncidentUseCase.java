@@ -44,7 +44,7 @@ public class CreateIncidentUseCase implements UseCase<CreateIncidentInput, Creat
         User user = userManagementRepository.fetchUserByUsername(securityManager.getCurrentUsername()).orElseThrow(() -> new ResourceNotFoundException("User", "username", securityManager.getCurrentUsername()));
         Client client = incidentManagementRepository.fetchClientByUserId(user.getUserId()).orElseThrow(() -> new ResourceNotFoundException("Client", "userId", user.getUserId()));
 
-        if (input.getTriggerSource() != TriggerSource.SMARTPHONE_GPS) {
+        if (input.getTriggerSource() == TriggerSource.HUB_PI) {
             Optional<Address> address = incidentManagementRepository.fetchAddressById(input.getAddressId());
             if (address.isPresent()) {
                 if (client.getSecurityCompanyId() != null) {

@@ -8,5 +8,5 @@ import java.util.Optional;
 
 @Repository
 public interface UserDao extends JpaRepository<UserEntity, Long> {
-    Optional<UserEntity> findByEmailAddress(String emailAddress);
+    UserEntity findByEmailAddress(String emailAddress);
 }

@@ -4,6 +4,7 @@ import org.springframework.stereotype.Component;
 import za.co.watchdog.common.data.local.common.DatabaseResponse;
 import za.co.watchdog.common.data.local.database.dao.*;
 import za.co.watchdog.common.data.local.database.model.*;
+import za.co.watchdog.common.domain.model.IncidentStatus;
 import za.co.watchdog.common.domain.model.VehicleStatus;
 
 import java.util.List;
@@ -37,9 +38,7 @@ public class IncidentManagementLocalDataSourceImpl implements IncidentManagement
     @Override
     public DatabaseResponse<ClientEntity> fetchClientByUserId(Long userId) {
         try {
-            return clientDao.findByUserId(userId)
-                    .map(DatabaseResponse::success)
-                    .orElseGet(() -> DatabaseResponse.error("Client not found."));
+            return DatabaseResponse.success(clientDao.findByUserId(userId));
         } catch (Exception e) {
             return DatabaseResponse.error(e.getMessage());
         }
@@ -48,7 +47,7 @@ public class IncidentManagementLocalDataSourceImpl implements IncidentManagement
     @Override
     public Optional<AdminEntity> fetchAdminByUserId(Long userId) {
         try {
-            return adminDao.findByUserId(userId);
+            return Optional.of(adminDao.findByUserId(userId));
         } catch (Exception e) {
             return Optional.empty();
         }
@@ -57,7 +56,7 @@ public class IncidentManagementLocalDataSourceImpl implements IncidentManagement
     @Override
     public Optional<PatrolVehicleEntity> fetchPatrolVehicleByZoneIdAndVehicleStatus(Long zoneId, VehicleStatus vehicleStatus) {
         try {
-            return patrolVehicleDao.findPatrolVehicleByZoneIdAndVehicleStatus(zoneId, vehicleStatus);
+            return Optional.of(patrolVehicleDao.findPatrolVehicleByZoneIdAndVehicleStatus(zoneId, vehicleStatus));
         } catch (Exception e) {
             return Optional.empty();
         }
@@ -75,9 +74,10 @@ public class IncidentManagementLocalDataSourceImpl implements IncidentManagement
     @Override
     public Optional<List<IncidentEntity>> fetchActiveIncidentsBySecurityCompanyId(Long securityCompanyId) {
         try {
-            return incidentDao.findActiveIncidentsBySecurityCompanyId(securityCompanyId);
+            final List<IncidentEntity> result = incidentDao.findActiveIncidentsBySecurityCompanyId(securityCompanyId, List.of(IncidentStatus.CANCELLED, IncidentStatus.RESOLVED));
+            return Optional.of(result);
         } catch (Exception e) {
-            return Optional.empty();
+            throw e;
         }
     }
 }

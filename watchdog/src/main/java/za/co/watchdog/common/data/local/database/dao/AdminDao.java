@@ -12,5 +12,5 @@ public interface AdminDao extends JpaRepository<AdminEntity, Long> {
     @Query("SELECT adminEntity " +
             " FROM AdminEntity adminEntity" +
             " WHERE adminEntity.userEntity.userId = :userId")
-    Optional<AdminEntity> findByUserId(Long userId);
+    AdminEntity findByUserId(Long userId);
 }
