@@ -19,37 +19,28 @@ public class IncidentPresentationMapper {
                 .build();
     }
     public IncidentResponseDto mapToIncidentResponseDto(CreateIncidentOutput createIncidentOutput) {
-        if (createIncidentOutput.getPatrolVehicle() != null) {
-            return IncidentResponseDto.builder()
-                    .incidentId(createIncidentOutput.getIncidentId())
-                    .patrolDto(mapToPatrolDto(createIncidentOutput.getPatrolVehicle().getPatrol()))
-                    .incidentStatus(createIncidentOutput.getIncidentStatus())
-                    .vehicleDto(mapToVehicleDto(createIncidentOutput.getPatrolVehicle().getVehicle()))
-                    .createdAt(createIncidentOutput.getCreatedAt())
-                    .build();
-        } else {
-            return IncidentResponseDto.builder()
-                    .incidentId(createIncidentOutput.getIncidentId())
-                    .incidentStatus(createIncidentOutput.getIncidentStatus())
-                    .createdAt(createIncidentOutput.getCreatedAt())
-                    .build();
-        }
-
-    }
-
-    private PatrolDto mapToPatrolDto(Patrol patrol) {
-        return PatrolDto.builder()
-                .name(patrol.getName())
-                .surname(patrol.getSurname())
-                .officerCode(patrol.getOfficerCode())
-                .contactNumber(patrol.getContactNumber())
+        return IncidentResponseDto.builder()
+                .incidentId(createIncidentOutput.incidentId())
+                .patrolDto(createIncidentOutput.patrolOutput() != null ? mapToPatrolDto(createIncidentOutput.patrolOutput()) : null)
+                .incidentStatus(createIncidentOutput.incidentStatus())
+                .vehicleDto(createIncidentOutput.vehicleOutput() != null ? mapToVehicleDto(createIncidentOutput.vehicleOutput()) : null)
+                .createdAt(createIncidentOutput.createdAt())
                 .build();
     }
 
-    private VehicleDto mapToVehicleDto(Vehicle vehicle) {
+    private PatrolDto mapToPatrolDto(CreateIncidentOutput.PatrolOutput patrolOutput) {
+        return PatrolDto.builder()
+                .name(patrolOutput.name())
+                .surname(patrolOutput.surname())
+                .officerCode(patrolOutput.officerCode())
+                .contactNumber(patrolOutput.contactNumber())
+                .build();
+    }
+
+    private VehicleDto mapToVehicleDto(CreateIncidentOutput.VehicleOutput vehicleOutput) {
         return VehicleDto.builder()
-                .plateNumber(vehicle.getPlateNumber())
-                .model(vehicle.getModel())
+                .plateNumber(vehicleOutput.plateNumber())
+                .model(vehicleOutput.model())
                 .build();
     }
 

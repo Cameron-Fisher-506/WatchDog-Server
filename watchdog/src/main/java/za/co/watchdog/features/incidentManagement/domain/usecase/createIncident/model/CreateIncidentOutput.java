@@ -7,11 +7,23 @@ import za.co.watchdog.features.incidentManagement.domain.model.PatrolVehicle;
 
 import java.time.Instant;
 
-@Data
 @Builder
-public class CreateIncidentOutput {
-    private Long incidentId;
-    private IncidentStatus incidentStatus;
-    private PatrolVehicle patrolVehicle;
-    private Instant createdAt;
+public record CreateIncidentOutput(
+        Long incidentId,
+        IncidentStatus incidentStatus,
+        PatrolOutput patrolOutput,
+        VehicleOutput vehicleOutput,
+        Instant createdAt
+) {
+    public record PatrolOutput(
+            String officerCode,
+            String name,
+            String surname,
+            String contactNumber
+    ) {}
+
+    public record VehicleOutput(
+            String plateNumber,
+            String model
+    ) {}
 }

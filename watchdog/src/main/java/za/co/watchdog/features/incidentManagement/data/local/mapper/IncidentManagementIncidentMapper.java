@@ -23,7 +23,7 @@ public class IncidentManagementIncidentMapper {
                 .incidentStatus(incidentEntity.getIncidentStatus())
                 .createdAt(incidentEntity.getCreatedAt())
                 .patrolId(incidentEntity.getPatrolEntity() != null ? incidentEntity.getPatrolEntity().getPatrolId() : null)
-                .addressId(incidentEntity.getAddressEntity().getAddressId())
+                .addressId(incidentEntity.getAddressEntity() != null ? incidentEntity.getAddressEntity().getAddressId() : null)
                 .securityCompanyId(incidentEntity.getSecurityCompanyEntity() != null ? incidentEntity.getSecurityCompanyEntity().getSecurityCompanyId() : null)
                 .build();
     }
@@ -36,7 +36,7 @@ public class IncidentManagementIncidentMapper {
                 .triggerSource(incident.getTriggerSource())
                 .createdAt(incident.getCreatedAt())
                 .patrolEntity(incident.getPatrolId() != null ? entityManager.getReference(PatrolEntity.class, incident.getPatrolId()) : null)
-                .addressEntity(entityManager.getReference(AddressEntity.class, incident.getAddressId()))
+                .addressEntity(incident.getAddressId() != null ? entityManager.getReference(AddressEntity.class, incident.getAddressId()) : null)
                 .securityCompanyEntity(incident.getSecurityCompanyId() != null ? entityManager.getReference(SecurityCompanyEntity.class, incident.getSecurityCompanyId()) : null)
                 .build();
     }
