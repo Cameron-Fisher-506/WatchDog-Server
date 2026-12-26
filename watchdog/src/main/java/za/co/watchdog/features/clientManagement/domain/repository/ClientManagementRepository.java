@@ -10,5 +10,6 @@ public interface ClientManagementRepository {
     public Optional<User> fetchUserById(Long userId);
     public Optional<Address> saveAddress(Address address);
     public Optional<Client> saveClient(Client client);
+    public Optional<Client> updateClient(Client client);
     public Optional<Vehicle> fetchVehicleByZoneId(Long zoneId);
 }

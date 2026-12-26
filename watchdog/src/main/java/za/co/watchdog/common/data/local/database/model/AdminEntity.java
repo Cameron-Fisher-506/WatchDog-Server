@@ -1,7 +1,17 @@
 package za.co.watchdog.common.data.local.database.model;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
+@NoArgsConstructor
+@AllArgsConstructor
+@Data
+@Builder
+@Entity
+@Table(name = "admin")
 public class AdminEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
@@ -10,7 +20,7 @@ public class AdminEntity {
     private String department;
 
     @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "userId")
+    @JoinColumn(name = "user_id", unique = true, nullable = false)
     private UserEntity userEntity;
 
     @ManyToOne

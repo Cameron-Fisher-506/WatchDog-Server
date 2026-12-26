@@ -16,9 +16,7 @@ public class UserManagementLocalDataSourceImpl implements UserManagementLocalDat
     @Override
     public DatabaseResponse<UserEntity> fetchUserByUsername(String username) {
         try {
-            return userDao.findByEmailAddress(username)
-                    .map(DatabaseResponse::success)
-                    .orElseGet(() -> DatabaseResponse.error("User not found"));
+            return DatabaseResponse.success(userDao.findByEmailAddress(username));
         } catch(Exception e) {
             return new DatabaseResponse.Error<>(e.getMessage());
         }

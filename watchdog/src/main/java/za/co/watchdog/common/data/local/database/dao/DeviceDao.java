@@ -10,7 +10,8 @@ import java.util.Optional;
 
 @Repository
 public interface DeviceDao extends JpaRepository<DeviceEntity, Long> {
-    Optional<DeviceEntity> findByDeviceFingerprint(String deviceFingerprint);
+    DeviceEntity findByDeviceFingerprint(String deviceFingerprint);
+
     @Query("SELECT deviceEntity FROM DeviceEntity deviceEntity WHERE deviceEntity.userEntity.userId = :userId")
-    Optional<DeviceEntity> findByUserId(Long userId);
+    DeviceEntity findByUserId(Long userId);
 }
