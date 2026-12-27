@@ -12,5 +12,5 @@ public interface ClientDao extends JpaRepository<ClientEntity, Long> {
     @Query("SELECT clientEntity " +
             " FROM ClientEntity clientEntity" +
             " WHERE clientEntity.userEntity.userId = :userId")
-    Optional<ClientEntity> findByUserId(Long userId);
+    ClientEntity findByUserId(Long userId);
 }

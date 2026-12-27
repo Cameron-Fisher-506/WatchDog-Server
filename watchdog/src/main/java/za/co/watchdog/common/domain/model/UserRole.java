@@ -4,6 +4,7 @@ public enum UserRole {
     CLIENT,
     COMPANY,
     PATROL,
+    ADMIN,
     GUARDIAN,
     UNKNOWN
 }

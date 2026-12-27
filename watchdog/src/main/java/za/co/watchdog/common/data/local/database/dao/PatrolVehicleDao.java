@@ -15,5 +15,5 @@ public interface PatrolVehicleDao extends JpaRepository<PatrolVehicleEntity, Lon
             " WHERE patrol_vehicle.vehicleEntity.vehicleStatus = :vehicleStatus" +
             " AND patrol_vehicle.patrolEntity.zoneEntity.zoneId = :zoneId" +
             " AND patrol_vehicle.vehicleEntity.zoneEntity.zoneId = :zoneId")
-    Optional<PatrolVehicleEntity> findPatrolVehicleByZoneIdAndVehicleStatus(Long zoneId, VehicleStatus vehicleStatus);
+    PatrolVehicleEntity findPatrolVehicleByZoneIdAndVehicleStatus(Long zoneId, VehicleStatus vehicleStatus);
 }

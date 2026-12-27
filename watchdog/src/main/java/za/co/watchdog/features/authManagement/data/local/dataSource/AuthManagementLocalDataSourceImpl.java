@@ -20,9 +20,7 @@ public class AuthManagementLocalDataSourceImpl implements AuthManagementLocalDat
     @Override
     public DatabaseResponse<UserEntity> fetchUserByEmailAddress(String emailAddress) {
         try {
-            return userDao.findByEmailAddress(emailAddress)
-                    .map(DatabaseResponse::success)
-                    .orElseGet(() -> DatabaseResponse.error("User does not exists."));
+            return DatabaseResponse.success(userDao.findByEmailAddress(emailAddress));
         } catch(Exception e) {
             return new DatabaseResponse.Error<>(e.getMessage());
         }
@@ -42,9 +40,7 @@ public class AuthManagementLocalDataSourceImpl implements AuthManagementLocalDat
     @Override
     public DatabaseResponse<DeviceEntity> fetchDeviceByDeviceFingerprint(String deviceFingerprint) {
         try {
-            return deviceDao.findByDeviceFingerprint(deviceFingerprint)
-                    .map(DatabaseResponse::success)
-                    .orElseGet(() -> DatabaseResponse.error("Device does not exist."));
+            return DatabaseResponse.success(deviceDao.findByDeviceFingerprint(deviceFingerprint));
         } catch (Exception e) {
             return new DatabaseResponse.Error<>(e.getMessage());
         }
@@ -53,9 +49,7 @@ public class AuthManagementLocalDataSourceImpl implements AuthManagementLocalDat
     @Override
     public DatabaseResponse<DeviceEntity> fetchDeviceByUserId(Long userId) {
         try {
-            return deviceDao.findByUserId(userId)
-                    .map(DatabaseResponse::success)
-                    .orElseGet(() -> DatabaseResponse.error("Device does not exist."));
+            return DatabaseResponse.success(deviceDao.findByUserId(userId));
         } catch (Exception e) {
             return new DatabaseResponse.Error<>(e.getMessage());
         }
