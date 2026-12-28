@@ -9,6 +9,8 @@ import za.co.watchdog.features.incidentManagement.presentation.model.incident.In
 import za.co.watchdog.features.incidentManagement.presentation.model.incident.dto.PatrolDto;
 import za.co.watchdog.features.incidentManagement.presentation.model.incident.dto.SecurityCompanyDto;
 import za.co.watchdog.features.incidentManagement.presentation.model.incident.dto.VehicleDto;
+import za.co.watchdog.features.incidentManagement.presentation.model.incidentUpdateLocation.IncidentUpdateLocationRequestDto;
+import za.co.watchdog.features.incidentManagement.presentation.model.incidentUpdateLocation.IncidentUpdateLocationResponseDto;
 
 @Component
 public class IncidentPresentationMapper {
@@ -25,6 +27,23 @@ public class IncidentPresentationMapper {
                 .incidentStatus(createIncidentOutput.incidentStatus())
                 .vehicleDto(createIncidentOutput.vehicleOutput() != null ? mapToVehicleDto(createIncidentOutput.vehicleOutput()) : null)
                 .createdAt(createIncidentOutput.createdAt())
+                .build();
+    }
+
+    public IncidentTracking mapToIncidentTracking(IncidentUpdateLocationRequestDto incidentUpdateLocationRequestDto) {
+        return IncidentTracking.builder()
+                .incidentId(incidentUpdateLocationRequestDto.getIncidentId())
+                .latitude(incidentUpdateLocationRequestDto.getLatitude())
+                .longitude(incidentUpdateLocationRequestDto.getLongitude())
+                .build();
+    }
+
+    public IncidentUpdateLocationResponseDto mapToIncidentUpdateLocationResponseDto(IncidentTracking incidentTracking) {
+        return IncidentUpdateLocationResponseDto.builder()
+                .incidentId(incidentTracking.getIncidentId())
+                .latitude(incidentTracking.getLatitude())
+                .longitude(incidentTracking.getLongitude())
+                .createdAt(incidentTracking.getCreatedAt())
                 .build();
     }
 

@@ -11,6 +11,7 @@ import za.co.watchdog.common.domain.usecase.FetchCurrentUserByUsernameUseCase;
 import za.co.watchdog.common.presentation.common.ApiSuccessResponse;
 import za.co.watchdog.features.incidentManagement.domain.model.Admin;
 import za.co.watchdog.features.incidentManagement.domain.model.Client;
+import za.co.watchdog.features.incidentManagement.domain.model.IncidentTracking;
 import za.co.watchdog.features.incidentManagement.domain.usecase.*;
 import za.co.watchdog.features.incidentManagement.domain.usecase.createIncident.CreateIncidentUseCase;
 import za.co.watchdog.features.incidentManagement.domain.usecase.createIncident.model.CreateIncidentInput;
@@ -19,6 +20,7 @@ import za.co.watchdog.features.incidentManagement.presentation.mapper.IncidentPr
 import za.co.watchdog.features.incidentManagement.presentation.model.incident.IncidentRequestDto;
 import za.co.watchdog.features.incidentManagement.presentation.model.incident.IncidentResponseDto;
 import za.co.watchdog.features.incidentManagement.presentation.model.incidentUpdateLocation.IncidentUpdateLocationRequestDto;
+import za.co.watchdog.features.incidentManagement.presentation.model.incidentUpdateLocation.IncidentUpdateLocationResponseDto;
 
 import java.io.IOException;
 import java.util.List;
@@ -33,6 +35,7 @@ public class IncidentManagementController {
     private final CreateIncidentUseCase createIncidentUseCase;
     private final FetchCurrentUserByUsernameUseCase fetchCurrentUserByUsernameUseCase;
     private final FetchAdminByUserIdUseCase fetchAdminByUserIdUseCase;
+    private final SaveIncidentTrackingUseCase saveIncidentTrackingUseCase;
     private final IncidentPresentationMapper incidentPresentationMapper;
     private final Map<Long, List<SseEmitter>> companySseEmitters = new ConcurrentHashMap<>();
 
@@ -40,11 +43,13 @@ public class IncidentManagementController {
             CreateIncidentUseCase createIncidentUseCase,
             FetchCurrentUserByUsernameUseCase fetchCurrentUserByUsernameUseCase,
             FetchAdminByUserIdUseCase fetchAdminByUserIdUseCase,
+            SaveIncidentTrackingUseCase saveIncidentTrackingUseCase,
             IncidentPresentationMapper incidentPresentationMapper
     ) {
         this.createIncidentUseCase = createIncidentUseCase;
         this.fetchCurrentUserByUsernameUseCase = fetchCurrentUserByUsernameUseCase;
         this.fetchAdminByUserIdUseCase = fetchAdminByUserIdUseCase;
+        this.saveIncidentTrackingUseCase = saveIncidentTrackingUseCase;
         this.incidentPresentationMapper = incidentPresentationMapper;
     }
 
@@ -126,8 +131,8 @@ public class IncidentManagementController {
     }
 
     @PostMapping("/update-location")
-    ResponseEntity<HttpStatus> updateLocation(@RequestBody IncidentUpdateLocationRequestDto incidentUpdateLocationRequestDto) {
-
-        return new ResponseEntity<>(HttpStatus.OK);
+    ResponseEntity<ApiSuccessResponse<IncidentUpdateLocationResponseDto>> updateLocation(@RequestBody IncidentUpdateLocationRequestDto incidentUpdateLocationRequestDto) {
+        IncidentTracking incidentTracking = saveIncidentTrackingUseCase.execute(incidentPresentationMapper.mapToIncidentTracking(incidentUpdateLocationRequestDto));
+        return new ResponseEntity<>(ApiSuccessResponse.ok(incidentPresentationMapper.mapToIncidentUpdateLocationResponseDto(incidentTracking)), HttpStatus.OK);
     }
 }

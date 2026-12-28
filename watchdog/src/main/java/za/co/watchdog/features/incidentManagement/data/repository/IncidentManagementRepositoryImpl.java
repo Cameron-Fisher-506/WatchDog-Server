@@ -52,6 +52,20 @@ public class IncidentManagementRepositoryImpl implements IncidentManagementRepos
     }
 
     @Override
+    public Optional<IncidentTracking> saveIncidentTracking(IncidentTracking incidentTracking) {
+        DatabaseResponse<IncidentTracking> databaseResponse = incidentManagementLocalDataSource.saveIncidentTracking(incidentTracking);
+        switch (databaseResponse) {
+            case DatabaseResponse.Success<IncidentTracking> success -> {
+                return Optional.of(success.data());
+            }
+
+            case DatabaseResponse.Error<IncidentTracking> error -> {
+                return Optional.empty();
+            }
+        }
+    }
+
+    @Override
     public Optional<Client> fetchClientByUserId(Long userId) {
         DatabaseResponse<ClientEntity> databaseResponse = incidentManagementLocalDataSource.fetchClientByUserId(userId);
         switch (databaseResponse) {

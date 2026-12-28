@@ -9,6 +9,7 @@ import java.util.Optional;
 
 public interface IncidentManagementRepository {
     public Optional<Incident> saveIncident(Incident incident);
+    public Optional<IncidentTracking> saveIncidentTracking(IncidentTracking incidentTracking);
     public Optional<Client> fetchClientByUserId(Long userId);
     public Optional<Admin> fetchAdminByUserId(Long userId);
     public Optional<PatrolVehicle>  fetchPatrolVehicleByZoneIdAndVehicleStatus(Long zoneId, VehicleStatus vehicleStatus);
